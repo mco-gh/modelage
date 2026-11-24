@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Modelage — de la motte d'argile à l'œuvre</title>
+  <meta name="description" content="Décrivez une sculpture ou montrez une image : Modelage imagine l'œuvre en argile, puis les étapes qui y mènent, de la première motte aux derniers détails.">
+  <meta name="color-scheme" content="light">
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('modelage:scheme') ?? 'light'; } catch {}
+    try { document.documentElement.lang = localStorage.getItem('modelage:lang') ?? 'fr'; } catch {}
+  </script>
+  <meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1719" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Modelage">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));</script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="washes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="brand" href="./">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><g stroke="var(--paper)" stroke-width="1.1"><ellipse cx="16" cy="25.4" rx="11.2" ry="4.4" fill="var(--p4)"/><ellipse cx="15.2" cy="18.6" rx="8.4" ry="3.7" transform="rotate(-6 15.2 18.6)" fill="var(--p3)"/><ellipse cx="16.9" cy="12.3" rx="6.1" ry="3.1" transform="rotate(6 16.9 12.3)" fill="var(--p2)"/><ellipse cx="15.6" cy="6.8" rx="3.9" ry="2.9" fill="var(--p1)"/></g></svg>
+        <span>Modelage</span>
+      </a>
+      <p class="credit"><span data-i18n="madeWith">Fait avec ❤️ par</span> <a href="https://mco.dev/">Marc</a><a class="apps-link" href="https://mco.dev/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span data-i18n="allApps">Toutes les apps</span></a></p>
+    </div>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" lang="fr">FR</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+      <button class="icon-btn" type="button" command="show-modal" commandfor="about" data-i18n-label="about">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.75" r="0.6" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" type="button" command="show-modal" commandfor="settings" data-i18n-label="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.5v5M6 14.5v5"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">L'atelier virtuel</p>
+      <h1 data-i18n-html="title">De la motte d'argile <em>à l'œuvre</em></h1>
+      <p class="tagline" data-i18n="tagline">Décrivez une sculpture ou montrez une image. Modelage imagine l'œuvre achevée, puis remonte le temps pour révéler chaque étape de sa création.</p>
+    </section>
+
+    <form class="composer" id="composer">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-text" aria-controls="pane-text" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span data-i18n="tabText">Décrire</span>
+        </button>
+        <button type="button" role="tab" id="tab-image" aria-controls="pane-image" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5 4 3.5 2.5-2 4 3.5"/></svg><span data-i18n="tabImage">Image de référence</span>
+        </button>
+      </div>
+
+      <div class="pane" id="pane-text" role="tabpanel" aria-labelledby="tab-text">
+        <label class="visually-hidden" for="prompt" data-i18n="promptLabel">Votre sculpture</label>
+        <textarea id="prompt" rows="2" maxlength="1000" data-i18n-placeholder="promptPlaceholder" placeholder="Une chouette endormie sur une branche, un buste de danseuse…"></textarea>
+        <div class="ideas" id="ideas" aria-label="Idées"></div>
+      </div>
+
+      <div class="pane" id="pane-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+        <div class="drop" id="drop" tabindex="0">
+          <input type="file" id="file" accept="image/*" hidden>
+          <div class="drop-empty" id="drop-empty">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V5M7.5 9.5 12 5l4.5 4.5M5 15v2.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+            <p class="drop-title" data-i18n="dropTitle">Déposez une image ici</p>
+            <p class="drop-help" data-i18n="dropHelp">ou cliquez pour en choisir une, ou collez-la (⌘V / Ctrl V)</p>
+            <button type="button" class="soft-btn" id="paste-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3.8c0-.7.5-1.3 1.3-1.3h2.4c.8 0 1.3.6 1.3 1.3v.7"/></svg><span data-i18n="pasteBtn">Coller du presse-papiers</span>
+            </button>
+          </div>
+          <figure class="drop-preview" id="drop-preview" hidden>
+            <img id="ref-img" alt="">
+            <button type="button" class="chip-btn" id="clear-ref" data-i18n-label="removeImage">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+            </button>
+          </figure>
+        </div>
+        <label class="visually-hidden" for="ref-note" data-i18n="refNoteLabel">Précisions (facultatif)</label>
+        <input type="text" id="ref-note" class="ref-note" maxlength="300" data-i18n-placeholder="refNotePlaceholder" placeholder="Précisions facultatives : en buste, assis, plus stylisé…">
+      </div>
+
+      <div class="composer-foot">
+        <fieldset class="material">
+          <legend class="visually-hidden" data-i18n="material">Matière</legend>
+          <label><input type="radio" name="material" value="grey" checked><span><i class="swatch grey"></i><b data-i18n="matGrey">Argile grise</b></span></label>
+          <label><input type="radio" name="material" value="terracotta"><span><i class="swatch terracotta"></i><b data-i18n="matTerracotta">Terre cuite</b></span></label>
+          <label><input type="radio" name="material" value="stoneware"><span><i class="swatch stoneware"></i><b data-i18n="matStoneware">Grès blanc</b></span></label>
+        </fieldset>
+        <button class="sculpt-btn" id="sculpt" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.2-5.7 1.3L12 17l-1.8-5.5-5.7-1.3L10.2 9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>
+          <span class="sculpt-label" data-i18n="sculpt">Sculpter</span>
+        </button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="studio" aria-labelledby="stages-title">
+      <div class="studio-head">
+        <h2 id="stages-title" data-i18n="stagesTitle">Les quatre étapes</h2>
+        <div class="studio-actions">
+          <button type="button" class="soft-btn" id="play" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="play">Voir la progression</span>
+          </button>
+          <button type="button" class="soft-btn" id="pdf" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span data-i18n="pdf">Exporter en PDF</span>
+          </button>
+        </div>
+      </div>
+      <ol class="plates" id="plates"></ol>
+      <p class="note" data-i18n="note">L'œuvre finale est créée en premier ; les étapes précédentes en sont déduites, pour que tout reste cohérent.</p>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-title" hidden>
+      <h2 id="works-title" data-i18n="worksTitle">Vos œuvres récentes</h2>
+      <ul class="works-list" id="works-list"></ul>
+    </section>
+
+    <footer class="copyright">
+      <p id="engine-note"></p>
+      <p>© 2026 Marc Cohen</p>
+    </footer>
+  </main>
+
+  <template id="plate-tpl">
+    <li class="plate">
+      <button type="button" class="plate-frame">
+        <span class="plate-num"></span>
+        <span class="plate-state"></span>
+        <img alt="" decoding="async">
+      </button>
+      <div class="plate-text">
+        <h3 class="plate-title"></h3>
+        <p class="plate-desc"></p>
+      </div>
+      <button type="button" class="retry" hidden></button>
+    </li>
+  </template>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" id="lb-prev" data-i18n-label="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <figure class="lb-figure">
+        <img id="lb-img" alt="">
+      </figure>
+      <button type="button" class="lb-nav next" id="lb-next" data-i18n-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="lb-caption">
+      <p class="lb-step" id="lb-step"></p>
+      <h2 id="lb-title"></h2>
+      <p id="lb-desc"></p>
+      <div class="lb-dots" id="lb-dots"></div>
+    </div>
+    <div class="lb-tools">
+      <button type="button" class="lb-tool" id="lb-play" data-i18n-label="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      <a class="lb-tool" id="lb-download" data-i18n-label="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></a>
+      <form method="dialog"><button class="lb-tool" data-i18n-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></form>
+    </div>
+  </dialog>
+
+  <dialog id="settings" aria-labelledby="settings-title" closedby="any">
+    <header class="dialog-head"><h2 id="settings-title" data-i18n="settings">Réglages</h2></header>
+    <div class="dialog-body">
+      <p class="key-alert" id="key-alert" hidden data-i18n="keyNeeded">Pour sculpter, Modelage a besoin d'une clé API. Elle reste dans ce navigateur et n'est envoyée qu'au service choisi.</p>
+      <fieldset class="field">
+        <legend data-i18n="engine">Moteur d'images</legend>
+        <div class="segmented" id="provider">
+          <label><input type="radio" name="provider" value="openai"><span>OpenAI · GPT Image</span></label>
+          <label><input type="radio" name="provider" value="gemini"><span>Google · Gemini</span></label>
+        </div>
+        <p class="help" id="provider-help"></p>
+      </fieldset>
+      <div class="field">
+        <label class="label" for="api-key" id="key-label"></label>
+        <div class="key-row">
+          <input type="password" id="api-key" autocomplete="off" spellcheck="false">
+          <button type="button" class="soft-btn" id="show-key" data-i18n="show">Afficher</button>
+        </div>
+        <p class="help"><a id="key-link" target="_blank" rel="noopener"></a></p>
+      </div>
+      <fieldset class="field">
+        <legend data-i18n="quality">Qualité</legend>
+        <div class="segmented" id="quality">
+          <label><input type="radio" name="quality" value="medium"><span data-i18n="qMedium">Esquisse rapide</span></label>
+          <label><input type="radio" name="quality" value="high"><span data-i18n="qHigh">Haute définition</span></label>
+        </div>
+        <p class="help" data-i18n="qualityHelp">La haute définition est plus lente et coûte davantage.</p>
+      </fieldset>
+      <fieldset class="field">
+        <legend data-i18n="appearance">Apparence</legend>
+        <div class="segmented" id="scheme">
+          <label><input type="radio" name="scheme" value="light dark"><span data-i18n="system">Système</span></label>
+          <label><input type="radio" name="scheme" value="light"><span data-i18n="light">Clair</span></label>
+          <label><input type="radio" name="scheme" value="dark"><span data-i18n="dark">Sombre</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field" id="install-field" hidden>
+        <legend data-i18n="app">Application</legend>
+        <p class="help" data-i18n="installHelp">Installez Modelage pour l'ouvrir depuis votre écran d'accueil ou votre dock.</p>
+        <div><button type="button" class="soft-btn" id="install" data-i18n="install">Installer</button></div>
+      </fieldset>
+    </div>
+    <form method="dialog" class="dialog-foot"><button class="primary-btn" data-i18n="done">Terminé</button></form>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title" closedby="any">
+    <header class="dialog-head"><h2 id="about-title" data-i18n="aboutTitle">À propos de Modelage</h2></header>
+    <div class="dialog-body prose" id="about-body"></div>
+    <form method="dialog" class="dialog-foot"><button class="primary-btn" data-i18n="done">Terminé</button></form>
+  </dialog>
+</body>
+</html>

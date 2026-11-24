@@ -1,0 +1,11 @@
+{
+  "name": "modelage-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "node vendor.mjs"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.2"
+  }
+}
