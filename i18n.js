@@ -88,6 +88,8 @@ export const STRINGS = {
     app: 'Application',
     installHelp: "Installez Modelage pour l'ouvrir depuis votre écran d'accueil ou votre dock.",
     install: 'Installer',
+    installTip1: 'Pour l’installer, touchez Partager',
+    installTip2: ', puis « Sur l’écran d’accueil ».',
     done: 'Terminé',
     aboutTitle: 'À propos de Modelage',
     aboutHtml: `
@@ -201,6 +203,8 @@ export const STRINGS = {
     app: 'App',
     installHelp: 'Install Modelage to open it from your home screen or dock.',
     install: 'Install',
+    installTip1: 'To install, tap Share',
+    installTip2: ', then “Add to Home Screen”.',
     done: 'Done',
     aboutTitle: 'About Modelage',
     aboutHtml: `
