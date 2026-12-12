@@ -52,4 +52,12 @@ python3 -m http.server 8000
 - App icons: edit `icons/icon.svg` and `build/icons/full-bleed.svg`, then run `bash build/icons/render.sh`.
 - Bump `VERSION` in `sw.js` whenever a cached file changes.
 
+## License
+
+Code by Marc Cohen is licensed under the [Apache License 2.0](LICENSE). If you
+redistribute it or build on it, keep the [NOTICE](NOTICE) file with your copy, as the
+license requires. I'd also appreciate a credit in your README and on any website or app
+you make from it, such as: *Based on [Modelage](https://github.com/mco-gh/modelage) by Marc Cohen.*
+Third-party code and data keep their own licenses, as noted above and in `vendor/`.
+
 © 2026 Marc Cohen
