@@ -17,7 +17,7 @@ Live at **https://mco.dev/modelage/**. This is a rewrite of
 
 ## Features
 
-- French by default, with English one tap away (saved per browser)
+- French by default, with English, Spanish and German one tap away (saved per browser); the text is in `i18n.js`, and `node build/check-i18n.mjs` finds missing translations
 - Text description with idea chips, or a reference image (upload, drag and drop, or paste)
 - Choice of clay: grey clay, terracotta or white stoneware
 - Full-screen viewer with arrows, swipe, per-image download, and a slideshow of the progression

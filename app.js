@@ -12,7 +12,7 @@ const ls = {
 };
 
 const state = {
-  lang: ls.get('lang', 'fr') === 'en' ? 'en' : 'fr',
+  lang: Object.hasOwn(STRINGS, ls.get('lang', 'fr')) ? ls.get('lang', 'fr') : 'fr',
   provider: ls.get('provider', 'openai'),
   quality: ls.get('quality', 'medium'),
   mode: 'text',
@@ -44,7 +44,7 @@ function applyLang() {
     el.title = s[el.dataset.i18nLabel];
   }
   for (const b of document.querySelectorAll('.lang-switch button')) b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang));
-  document.title = state.lang === 'fr' ? "Modelage — de la motte d'argile à l'œuvre" : 'Modelage — from lump of clay to finished work';
+  document.title = s.pageTitle;
   $('#about-body').innerHTML = s.aboutHtml;
   $('#ideas').replaceChildren(...s.ideas.map((idea) => {
     const b = document.createElement('button');
@@ -476,7 +476,7 @@ $('#pdf').addEventListener('click', async () => {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10.5);
   doc.setTextColor(110, 98, 90);
-  const date = new Date(w.created).toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+  const date = new Date(w.created).toLocaleDateString({ en: 'en-GB', fr: 'fr-FR' }[state.lang] ?? state.lang, { year: 'numeric', month: 'long', day: 'numeric' });
   doc.text(`${s.pdfSubtitle} · ${date}`, W / 2, 37, { align: 'center' });
   let y = 45;
   const subject = w.subject || w.note;
@@ -484,7 +484,7 @@ $('#pdf').addEventListener('click', async () => {
     doc.setFont('times', 'italic');
     doc.setFontSize(12);
     doc.setTextColor(70, 60, 55);
-    const lines = doc.splitTextToSize(state.lang === 'fr' ? `« ${subject} »` : `“${subject}”`, W - 2 * M);
+    const lines = doc.splitTextToSize({ fr: `« ${subject} »`, es: `«${subject}»`, de: `„${subject}“` }[state.lang] ?? `“${subject}”`, W - 2 * M);
     doc.text(lines.slice(0, 3), W / 2, y, { align: 'center' });
     y += lines.slice(0, 3).length * 5.2 + 3;
   }
