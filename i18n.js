@@ -6,6 +6,7 @@ export const STRINGS = {
   fr: {
     madeWith: 'Fait avec ❤️ par',
     allApps: 'Toutes les apps',
+    privacyLink: 'Confidentialité',
     about: 'À propos',
     settings: 'Réglages',
     github: 'Code source sur GitHub',
@@ -122,6 +123,7 @@ export const STRINGS = {
   en: {
     madeWith: 'Made with ❤️ by',
     allApps: 'All apps',
+    privacyLink: 'Privacy',
     about: 'About',
     settings: 'Settings',
     github: 'Source code on GitHub',
