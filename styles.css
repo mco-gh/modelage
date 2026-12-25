@@ -95,6 +95,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spac
 @media (min-width: 700px) { .topbar { padding-inline: 32px; padding-block-start: 1.4rem; } }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--serif); font-size: 1.5rem; font-style: italic; font-weight: 450; }
 .logo { inline-size: 1.85rem; block-size: 1.85rem; stroke: none; }
+.proto-tag { flex: none; inline-size: fit-content; padding: 0.15rem 0.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); font-family: system-ui, sans-serif; font-size: 0.72rem; font-style: normal; font-weight: 600; letter-spacing: 0; line-height: 1.3; white-space: nowrap; }
 .credit { white-space: nowrap; margin: 0.1rem 0 0; padding-inline-start: 2.45rem; font-size: 0.75rem; font-weight: 500; line-height: 1.3; color: var(--muted); }
 .credit a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .credit a:hover { text-decoration: underline; }
